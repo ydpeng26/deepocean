@@ -133,7 +133,6 @@ export function AdminConsole() {
             </button>
           ))}
           <Link to="/admin-inbox">{t("用户反馈", "User feedback")}</Link>
-          <Link to="/dives">← {t("返回网站", "Back to website")}</Link>
         </nav>
       </aside>
       <section className="do-admin-workspace">

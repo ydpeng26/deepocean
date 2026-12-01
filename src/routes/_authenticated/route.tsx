@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet, redirect, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { MemberHeader } from "@/components/MemberHeader";
+import { AuthenticatedHeader } from "@/components/AuthenticatedHeader";
 import { safeAuthReturn } from "@/lib/auth-return";
 import { BackToTop } from "@/components/BackToTop";
 import { memberSessionGate } from "@/lib/authenticated-session";
@@ -135,7 +135,7 @@ function AuthenticatedLayout() {
   }
   return (
     <div ref={privateRoot} key={`${user.id}:${session.epoch}`} data-private-member-root>
-      <MemberHeader />
+      <AuthenticatedHeader />
       <Outlet />
       <BackToTop />
     </div>
