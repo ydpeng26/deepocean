@@ -92,6 +92,7 @@ function AuthPage() {
   useLiveCopy("登录 · SupDiver");
   const navigate = useNavigate();
   const { next } = Route.useSearch();
+  const adminLogin = next === "/admin" || next === "/admin-inbox";
   const { language, toggleLanguage } = useLanguage();
   const copy = authCopy[language];
   const storageStatus = useAuthStorageStatus();
@@ -392,8 +393,24 @@ function AuthPage() {
             </div>
             <div className="do-auth-intro">
               <p className="do-auth-kicker">SUPDIVER</p>
-              <h1>{mode === "signin" ? copy.welcome : copy.create}</h1>
-              <p>{mode === "signin" ? copy.signinIntro : copy.signupIntro}</p>
+              <h1>
+                {mode === "signin"
+                  ? adminLogin
+                    ? language === "en"
+                      ? "Administrator sign in"
+                      : "管理后台登录"
+                    : copy.welcome
+                  : copy.create}
+              </h1>
+              <p>
+                {mode === "signin"
+                  ? adminLogin
+                    ? language === "en"
+                      ? "Sign in with your administrator account to open the management console."
+                      : "使用管理员账号登录，登录后直接进入管理后台。"
+                    : copy.signinIntro
+                  : copy.signupIntro}
+              </p>
             </div>
 
             <form
