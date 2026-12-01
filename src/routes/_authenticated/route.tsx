@@ -2,6 +2,7 @@ import { createFileRoute, Outlet, redirect, useRouter } from "@tanstack/react-ro
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { MemberHeader } from "@/components/MemberHeader";
+import { safeAuthReturn } from "@/lib/auth-return";
 import { BackToTop } from "@/components/BackToTop";
 import { memberSessionGate } from "@/lib/authenticated-session";
 import { useLanguage } from "@/i18n/LanguageProvider";
@@ -10,10 +11,11 @@ import { authStorageAvailable, authStorageState } from "@/lib/tab-auth-storage";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
-  beforeLoad: async () => {
-    if (!authStorageAvailable(true)) throw redirect({ to: "/auth" });
+  beforeLoad: async ({ location }) => {
+    const search = { next: safeAuthReturn(location.href) };
+    if (!authStorageAvailable(true)) throw redirect({ to: "/auth", search });
     const { data, error } = await supabase.auth.getSession();
-    if (error || !data.session?.user) throw redirect({ to: "/auth" });
+    if (error || !data.session?.user) throw redirect({ to: "/auth", search });
     return { user: data.session.user };
   },
   component: AuthenticatedLayout,
