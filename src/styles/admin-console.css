@@ -1,0 +1,242 @@
+.do-admin-console {
+  max-width: 1440px;
+  margin: 32px auto 80px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 32px;
+  color: #dcedf7;
+}
+.do-admin-console aside {
+  border-right: 1px solid #24485c;
+  padding-right: 24px;
+}
+.do-admin-console h1 {
+  font-size: 24px;
+  margin: 10px 0 24px;
+}
+.do-admin-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #7fb7cc;
+}
+.do-admin-console aside nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.do-admin-console button,
+.do-admin-console aside a,
+.do-admin-primary {
+  min-height: 44px;
+  border: 1px solid #31596c;
+  border-radius: 10px;
+  padding: 10px 16px;
+  color: #dcedf7;
+  background: #0c2a3d;
+  text-align: left;
+  cursor: pointer;
+}
+.do-admin-console button:hover,
+.do-admin-console aside a:hover {
+  border-color: #64d5ef;
+}
+.do-admin-console button[aria-current="page"] {
+  background: #124763;
+  border-color: #64d5ef;
+}
+.do-admin-console button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.do-admin-workspace {
+  min-width: 0;
+}
+.do-admin-workspace > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+.do-admin-workspace h2 {
+  font-size: 28px;
+  margin: 4px 0;
+}
+.do-admin-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.do-admin-metrics article,
+.do-admin-posts li,
+.do-admin-confirm {
+  background: #092537;
+  border: 1px solid #254b61;
+  border-radius: 14px;
+  padding: 20px;
+}
+.do-admin-metrics p {
+  color: #a1c1d1;
+  margin: 0 0 14px;
+}
+.do-admin-metrics strong {
+  font-size: 36px;
+}
+.do-admin-muted {
+  font-size: 14px;
+  color: #a1bdcc;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.do-admin-primary {
+  display: inline-flex;
+  margin-top: 16px;
+  align-items: center;
+}
+.do-admin-search {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.do-admin-search label:first-child {
+  flex: 1;
+  min-width: 200px;
+}
+.do-admin-console label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.do-admin-console input,
+.do-admin-console select,
+.do-admin-console textarea {
+  font-size: 16px;
+  min-height: 44px;
+  background: #051e2e;
+  color: #e7f2f8;
+  border: 1px solid #406779;
+  border-radius: 8px;
+  padding: 10px;
+  max-width: 100%;
+}
+.do-admin-table-wrap {
+  overflow: auto;
+}
+.do-admin-console table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.do-admin-console th,
+.do-admin-console td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #254b61;
+  vertical-align: top;
+}
+.do-admin-console td small {
+  display: block;
+  margin-top: 8px;
+  color: #9ab8c8;
+  overflow-wrap: anywhere;
+}
+.do-admin-posts {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+.do-admin-post-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+}
+.do-admin-post-heading h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+}
+.do-admin-badge {
+  color: #8de2c2;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.do-admin-badge.is-hidden {
+  color: #ffc98b;
+}
+.do-admin-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.do-admin-console details {
+  margin: 16px 0;
+}
+.do-admin-console summary {
+  cursor: pointer;
+  padding: 10px 0;
+}
+.do-admin-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 24px;
+}
+.do-admin-confirm {
+  margin-top: 24px;
+  border-color: #71bed6;
+}
+.do-admin-confirm textarea {
+  min-height: 110px;
+}
+.do-admin-confirm > div {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+.do-admin-console :focus-visible {
+  outline: 2px solid #7be3f3;
+  outline-offset: 3px;
+}
+@media (max-width: 1000px) {
+  .do-admin-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .do-admin-console {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+@media (max-width: 680px) {
+  .do-admin-console {
+    display: block;
+    padding: 0 16px;
+    margin-top: 16px;
+  }
+  .do-admin-console aside {
+    border: 0;
+    padding: 0;
+    margin-bottom: 28px;
+  }
+  .do-admin-console aside nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .do-admin-console h1 {
+    margin-bottom: 16px;
+  }
+  .do-admin-metrics {
+    gap: 10px;
+  }
+  .do-admin-metrics article {
+    padding: 14px;
+  }
+  .do-admin-metrics strong {
+    font-size: 28px;
+  }
+}

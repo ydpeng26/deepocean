@@ -33,6 +33,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SavedPreviewRouteImport } from './routes/saved-preview'
 import { Route as SettingsPreviewRouteImport } from './routes/settings-preview'
 import { Route as ShareCardPreviewRouteImport } from './routes/share-card-preview'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminInboxRouteImport } from './routes/_authenticated/admin-inbox'
 import { Route as AuthenticatedCertificatesRouteImport } from './routes/_authenticated/certificates'
 import { Route as AuthenticatedFeedbackRouteImport } from './routes/_authenticated/feedback'
@@ -168,6 +169,11 @@ const ShareCardPreviewRoute = ShareCardPreviewRouteImport.update({
   path: '/share-card-preview',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAdminInboxRoute = AuthenticatedAdminInboxRouteImport.update({
   id: '/admin-inbox',
   path: '/admin-inbox',
@@ -269,6 +275,7 @@ export interface FileRoutesByFullPath {
   '/saved-preview': typeof SavedPreviewRoute
   '/settings-preview': typeof SettingsPreviewRoute
   '/share-card-preview': typeof ShareCardPreviewRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/admin-inbox': typeof AuthenticatedAdminInboxRoute
   '/certificates': typeof AuthenticatedCertificatesRoute
   '/feedback': typeof AuthenticatedFeedbackRoute
@@ -309,6 +316,7 @@ export interface FileRoutesByTo {
   '/saved-preview': typeof SavedPreviewRoute
   '/settings-preview': typeof SettingsPreviewRoute
   '/share-card-preview': typeof ShareCardPreviewRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/admin-inbox': typeof AuthenticatedAdminInboxRoute
   '/certificates': typeof AuthenticatedCertificatesRoute
   '/feedback': typeof AuthenticatedFeedbackRoute
@@ -351,6 +359,7 @@ export interface FileRoutesById {
   '/saved-preview': typeof SavedPreviewRoute
   '/settings-preview': typeof SettingsPreviewRoute
   '/share-card-preview': typeof ShareCardPreviewRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/admin-inbox': typeof AuthenticatedAdminInboxRoute
   '/_authenticated/certificates': typeof AuthenticatedCertificatesRoute
   '/_authenticated/feedback': typeof AuthenticatedFeedbackRoute
@@ -393,6 +402,7 @@ export interface FileRouteTypes {
     | '/saved-preview'
     | '/settings-preview'
     | '/share-card-preview'
+    | '/admin'
     | '/admin-inbox'
     | '/certificates'
     | '/feedback'
@@ -433,6 +443,7 @@ export interface FileRouteTypes {
     | '/saved-preview'
     | '/settings-preview'
     | '/share-card-preview'
+    | '/admin'
     | '/admin-inbox'
     | '/certificates'
     | '/feedback'
@@ -474,6 +485,7 @@ export interface FileRouteTypes {
     | '/saved-preview'
     | '/settings-preview'
     | '/share-card-preview'
+    | '/_authenticated/admin'
     | '/_authenticated/admin-inbox'
     | '/_authenticated/certificates'
     | '/_authenticated/feedback'
@@ -688,6 +700,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShareCardPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin-inbox': {
       id: '/_authenticated/admin-inbox'
       path: '/admin-inbox'
@@ -797,6 +816,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedAdminInboxRoute: typeof AuthenticatedAdminInboxRoute
   AuthenticatedCertificatesRoute: typeof AuthenticatedCertificatesRoute
   AuthenticatedFeedbackRoute: typeof AuthenticatedFeedbackRoute
@@ -815,6 +835,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedAdminInboxRoute: AuthenticatedAdminInboxRoute,
   AuthenticatedCertificatesRoute: AuthenticatedCertificatesRoute,
   AuthenticatedFeedbackRoute: AuthenticatedFeedbackRoute,
