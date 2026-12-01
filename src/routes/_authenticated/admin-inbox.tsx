@@ -96,7 +96,7 @@ function AdminInbox() {
   }
   return (
     <main className="do-admin-inbox">
-      <Link to="/settings">← {t("账号设置", "Account settings")}</Link>
+      <Link to="/admin">← {t("管理后台", "Administration")}</Link>
       <header>
         <p>SUPDIVER / ADMIN</p>
         <h1>{t("用户反馈", "User feedback")}</h1>

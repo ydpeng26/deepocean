@@ -276,6 +276,12 @@ export type Database = {
       }
     }
     Functions: {
+      admin_overview: { Args: Record<PropertyKey, never>; Returns: Json }
+      admin_users: { Args: { p_search?: string; p_page?: number }; Returns: Json }
+      admin_posts: { Args: { p_search?: string; p_page?: number; p_filter?: string }; Returns: Json }
+      admin_events: { Args: { p_page?: number }; Returns: Json }
+      admin_moderate_post: { Args: { p_id: string; p_expected: boolean; p_hidden: boolean; p_reason: string }; Returns: undefined }
+
       is_feedback_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       get_public_diver_certificates: {
         Args: { target_user_id: string }

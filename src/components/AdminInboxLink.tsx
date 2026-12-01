@@ -8,10 +8,10 @@ export function AdminInboxLink({ showLabel = false }: { showLabel?: boolean }) {
   const admin = useFeedbackAdmin(user.id);
   const { language } = useLanguage();
   if (admin.data !== true || admin.isError) return null;
-  const label = language === "en" ? "User feedback" : "用户反馈";
+  const label = language === "en" ? "Administration" : "管理后台";
   return (
     <Link
-      to="/admin-inbox"
+      to="/admin"
       className={
         showLabel
           ? "inline-flex min-h-11 items-center gap-2 text-sky-400 underline"
